@@ -1,0 +1,24 @@
+# docker compose -f docker/compose.yaml up -d --build   (build context: the repository root)
+# One FashionCraft window per container: run garments one after another, or start more containers.
+services:
+  drapeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        FC_VERSION: ${FC_VERSION:-0.2.9}
+    image: drapeline:${FC_VERSION:-0.2.9}
+    restart: unless-stopped
+    volumes:
+      - ./work:/work                                  # projects in, results out
+      - ./exports:/home/app/Documents/FashionCraft    # FashionCraft's own saves and exports
+    # Long drapes are heavy: cap them so they can't starve other services on the host
+    mem_limit: 12g
+    cpus: 8
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, graphics, compute, utility, display]
