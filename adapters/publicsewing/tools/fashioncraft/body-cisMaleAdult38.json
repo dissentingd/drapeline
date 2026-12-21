@@ -1,0 +1,47 @@
+{
+ "settings": {
+  "height_cm": 196.32,
+  "napetowaist-dist": -1,
+  "neck-circ": -1,
+  "shoulder-dist": -0.801,
+  "upperarm-circ": 0.06,
+  "wrist-circ": 0.185,
+  "bust": 95.2,
+  "waist": 81.08,
+  "hip": 103.822,
+  "arm": 58.44,
+  "inseam": 78.4
+ },
+ "measured": {
+  "height": 196.3,
+  "neck": 38.6,
+  "chest": 100.2,
+  "waist": 81.0,
+  "seat": 102.0,
+  "waistToFloor": 113.4,
+  "hpsToWaistBack": 49.5,
+  "shoulderToShoulder": 42.1,
+  "shoulderSlope_deg": 25.8,
+  "biceps": 35.0,
+  "wrist": 17.5,
+  "shoulderToWrist": 63.0,
+  "inseam": 78.2,
+  "hpsHeight": 162.9
+ },
+ "target": {
+  "neck": 38,
+  "chest": 100,
+  "waist": 81,
+  "seat": 102,
+  "waistToFloor": 116,
+  "hpsToWaistBack": 47,
+  "shoulderToShoulder": 43.5,
+  "shoulderSlope_deg": 13,
+  "biceps": 35,
+  "wrist": 17.5,
+  "shoulderToWrist": 63,
+  "inseam": 78,
+  "hpsHeight": 163
+ },
+ "mean_error_percent": 0.97
+}

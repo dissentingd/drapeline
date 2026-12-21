@@ -1,0 +1,7 @@
+out/
+pilot/
+renders/
+tools/fashioncraft/recipes/generated/
+tools/fashioncraft/recipes/experiments/
+__pycache__/
+fc-stderr.log

@@ -1,0 +1,33 @@
+{
+ "design": "ref-coat",
+ "reference": {
+  "kind": "coat",
+  "fabric": "wool",
+  "collar": "lapel",
+  "front_opening": "single_breasted",
+  "length": "knee",
+  "color_rgb": [
+   70,
+   72,
+   88
+  ]
+ },
+ "body": "body-cisMaleAdult38.json",
+ "stands_for": "long coats: overcoat, frock coat",
+ "_": "FashionCraft's own garment (garment_spec) run through the same stages and verdict as the recipes: a control for its class, never a judge of our patterns' fit",
+ "stages": [
+  {
+   "name": "R-arms-out",
+   "gravity": 9.81
+  },
+  {
+   "name": "4-arms-down",
+   "pose": "Arms down",
+   "arm_spread": 8
+  }
+ ],
+ "checks": {
+  "max_seam_mm": 6,
+  "max_p95_kpa": 50
+ }
+}

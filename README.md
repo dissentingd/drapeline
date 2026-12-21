@@ -71,6 +71,12 @@ The image installs the official FashionCraft Linux release (`FC_VERSION`, checke
 NVIDIA Container Toolkit on the host. `docker/work` is `/work` in the container; FashionCraft's
 own saves go to `docker/exports`.
 
+## PublicSewing patterns
+
+[adapters/publicsewing/](adapters/publicsewing/) drapes [PublicSewing](https://github.com/dissentingd/publicsewing)'s
+made-to-measure patterns in FashionCraft: draft with PublicSewing's own code, convert, sew from a
+construction recipe, drape in stages, and judge the result. See its README.
+
 ## Tests
 
 ```sh
