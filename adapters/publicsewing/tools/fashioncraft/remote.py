@@ -97,10 +97,10 @@ def main(args):
         if back:
             sh("scp", "-q", "-r", *back, str(OUT))
         # the path-traced render, which FashionCraft saves among its own documents
-        renders = subprocess.run(["ssh", HOST, f"cd {BASE}/home && ls {label}-render*.png 2>/dev/null"],
+        renders = subprocess.run(["ssh", HOST, f"cd {BASE}/exports && ls {label}-render*.png 2>/dev/null"],
                                  capture_output=True, text=True).stdout.split()
         if renders:
-            sh("scp", "-q", *[f"{HOST}:{BASE}/home/{n}" for n in renders], str(OUT))
+            sh("scp", "-q", *[f"{HOST}:{BASE}/exports/{n}" for n in renders], str(OUT))
         tmp_meta.unlink(missing_ok=True)
 
 
@@ -111,10 +111,10 @@ def fetch(label):
     back = [f"{HOST}:{BASE}/work/out/{n}" for n in listing if not n.endswith(".meta.json")]
     if back:
         sh("scp", "-q", "-r", *back, str(OUT))
-    renders = subprocess.run(["ssh", HOST, f"cd {BASE}/home && ls {label}-render*.png 2>/dev/null"],
+    renders = subprocess.run(["ssh", HOST, f"cd {BASE}/exports && ls {label}-render*.png 2>/dev/null"],
                              capture_output=True, text=True).stdout.split()
     if renders:
-        sh("scp", "-q", *[f"{HOST}:{BASE}/home/{n}" for n in renders], str(OUT))
+        sh("scp", "-q", *[f"{HOST}:{BASE}/exports/{n}" for n in renders], str(OUT))
 
 
 def reference(recipe, label):

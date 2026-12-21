@@ -39,6 +39,9 @@ RUN chmod +x /usr/local/bin/entrypoint.sh \
 RUN usermod -l app -d /home/app -m ubuntu && groupmod -n app ubuntu \
     && mkdir -p /work && chown -R app:app /work /home/app
 USER app
+# Agents may drive the window and it never checks for updates (a prompt would stop an unattended
+# window): what drapeline run sets per run, here also the default for anything else in the image
+RUN python3 -c "import json, os; from drapeline.window import PREFERENCES; d = os.path.expanduser('~/.local/share/fashioncraft/session'); os.makedirs(d, exist_ok=True); json.dump(PREFERENCES, open(os.path.join(d, 'preferences.json'), 'w'), indent=1)"
 WORKDIR /work
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 CMD ["sleep", "infinity"]
