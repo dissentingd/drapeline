@@ -25,6 +25,10 @@ its `designs/` dependencies installed (Node 22), Python 3.10+ with numpy, and Fa
    another machine: set `DRAPELINE_HOST`). `batch.py` runs many recipes; `sample.py` runs a set
    remotely and writes a report.
 
+On Windows in Git Bash, a setting that looks like a Unix path (`DRAPELINE_BASE=/opt/...`) reaches
+Python rewritten as a Windows path. Set it in PowerShell or cmd instead, or exclude it:
+`export MSYS2_ENV_CONV_EXCL=DRAPELINE_BASE`.
+
 Results go to `out/fashioncraft/` (`<label>-summary.json` with the verdict, checks per stage,
 pictures, the `.glb`).
 
